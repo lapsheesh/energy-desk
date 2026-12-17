@@ -57,7 +57,9 @@ POST /api/tickets возвращает 201 и номер. Слишком кор�
 При отборе по узлу видны текущие задания и их состояния. Развить проект можно за счёт импорта ведомостей и сравнения периодов. [Ограничения](known-defects.md).
 
 ## Материалы
-[Курс КГЭУ](https://martitrofan.github.io/ris-web-labs-2026/#/), [Vue](https://vuejs.org/guide/), [ASP.NET Core](https://learn.microsoft.com/aspnet/core/), [EF Core](https://learn.microsoft.com/ef/core/), [PostgreSQL](https://www.postgresql.org/docs/). При подготовке использован OpenAI Codex.
+[Курс КГЭУ](https://martitrofan.github.io/ris-web-labs-2026/#/), [Vue](https://vuejs.org/guide/), [ASP.NET Core](https://learn.microsoft.com/aspnet/core/), [EF Core](https://learn.microsoft.com/ef/core/), [PostgreSQL](https://www.postgresql.org/docs/).
+
+**Инструменты разработки** — Git, Node.js, .NET SDK, PostgreSQL и ИИ-помощник OpenAI Codex.
 
 ## Приложение А. Трассировка
 
