@@ -1,7 +1,15 @@
 import {ref} from 'vue'
-import {seed,prefix} from './domain'
-export const tickets=ref([...seed])
-export function addItem(body){
- const id=Math.max(0,...tickets.value.map(t=>t.id))+1
- tickets.value.unshift({...body,id,number:prefix+String(id).padStart(6,'0'),status:'New'})
+import {getTickets,createTicket} from './api/tickets'
+export const tickets=ref([]),loading=ref(false),error=ref('')
+export async function load(){
+ loading.value=true
+ error.value=''
+ try{tickets.value=await getTickets()}
+ catch(e){error.value=e.message}
+ finally{loading.value=false}
+}
+export async function addItem(body){
+ const item=await createTicket(body)
+ tickets.value.unshift(item)
+ return item
 }
