@@ -11,3 +11,5 @@ Vue 3 · ASP.NET Core Web API · PostgreSQL
 [Заявка на тему](docs/project-proposal.md) · [Техническое задание](docs/lab-01-requirements.md)
 
 При подготовке материалов использован OpenAI Codex.
+
+[ЛР2. Архитектура, модель, API и проверки](docs/architecture.md)
