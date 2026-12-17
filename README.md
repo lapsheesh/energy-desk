@@ -21,3 +21,7 @@ Node.js 26, npm 11. В папке frontend выполните `npm ci`, зате
 ## API
 
 .NET SDK 10. Из backend выполните `dotnet restore`, затем `dotnet run --launch-profile http`. В Development откройте http://localhost:5000/swagger. Проверка процесса — GET /health, название и среда — GET /info.
+
+## Отдельная база ЛР9
+
+В пустой базе uc_sql последовательно выполните db/schema.sql, db/seed.sql и db/queries.sql. Для приложения используйте другую пустую базу. [Контрольные выборки](docs/reports/lab-09.md).
