@@ -17,3 +17,7 @@ Vue 3 · ASP.NET Core Web API · PostgreSQL
 ## Клиент
 
 Node.js 26, npm 11. В папке frontend выполните `npm ci`, затем `npm run dev`. Откройте http://localhost:5173. Проверка сборки — `npm run build`.
+
+## API
+
+.NET SDK 10. Из backend выполните `dotnet restore`, затем `dotnet run --launch-profile http`. В Development откройте http://localhost:5000/swagger. Проверка процесса — GET /health, название и среда — GET /info.
