@@ -1,11 +1,15 @@
-public class TicketStore {
-    private readonly List<Ticket> rows = [];
-    public IEnumerable<Ticket> All()=>rows.AsEnumerable().Reverse().ToArray();
-    public Ticket? Find(int id)=>rows.Find(x=>x.Id==id);
-    public void Add(Ticket t){
-        t.Id=rows.Count+1;
-        t.Number=$"UC-{t.Id:D6}";
-        rows.Add(t);
-    }
-    public void Save(){}
+using Microsoft.EntityFrameworkCore;
+public class TicketStore(AppDbContext db){
+ public IEnumerable<Ticket> All()=>db.Tickets.AsNoTracking().OrderBy(x=>x.SiteId).ThenByDescending(x=>x.Id).ToList();
+ public Ticket? Find(int id)=>db.Tickets.Find(id);
+ public void Add(Ticket t){
+  using var transaction=db.Database.BeginTransaction();
+  t.Number=Guid.NewGuid().ToString();
+  db.Tickets.Add(t);
+  db.SaveChanges();
+  t.Number=$"UC-{t.Id:D6}";
+  db.SaveChanges();
+  transaction.Commit();
+ }
+ public void Save()=>db.SaveChanges();
 }

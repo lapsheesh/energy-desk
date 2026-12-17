@@ -25,3 +25,7 @@ Node.js 26, npm 11. В папке frontend выполните `npm ci`, зате
 ## Отдельная база ЛР9
 
 В пустой базе uc_sql последовательно выполните db/schema.sql, db/seed.sql и db/queries.sql. Для приложения используйте другую пустую базу. [Контрольные выборки](docs/reports/lab-09.md).
+
+## База приложения
+
+Задайте переменную ConnectionStrings__Default в терминале API. Формат строки — Host=127.0.0.1;Port=5433;Database=uc_app;Username=ИМЯ;Password=ПАРОЛЬ. Подставьте локальные значения. В backend выполните `dotnet tool install --global dotnet-ef --version 10.0.16`, если инструмент отсутствует, затем `dotnet ef database update`. Миграция сама создаёт справочники. Скрипты ЛР9 сюда не применять.
