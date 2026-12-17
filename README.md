@@ -14,21 +14,43 @@ Vue 3 · ASP.NET Core Web API · PostgreSQL
 
 [ЛР2. Архитектура, модель, API и проверки](docs/architecture.md)
 
-## Клиент
 
-Node.js 26, npm 11. В папке frontend выполните `npm ci`, затем `npm run dev`. Откройте http://localhost:5173. Проверка сборки — `npm run build`.
+## Запуск с нуля
 
-## API
+Понадобятся Git, Node.js 26 с npm 11, .NET SDK 10, PostgreSQL (проверено на 19.0). Запускайте один стенд за раз. Только локальный режим, без реальных персональных данных.
 
-.NET SDK 10. Из backend выполните `dotnet restore`, затем `dotnet run --launch-profile http`. В Development откройте http://localhost:5000/swagger. Проверка процесса — GET /health, название и среда — GET /info.
+1. В PostgreSQL создайте пустую базу uc_app и выделите владельца с правом создавать таблицы. В примере порт 5433, можно указать свой.
+2. Выполните в PowerShell в папке backend. Введите локальную строку подключения при запросе. Формат — `Host=127.0.0.1;Port=5433;Database=uc_app;Username=ИМЯ;Password=ПАРОЛЬ`. Пароли учебных пользователей от 12 символов, задаются при первом запуске.
 
-## Отдельная база ЛР9
+```powershell
+dotnet restore
+# Если dotnet ef ещё не установлен
+dotnet tool install --global dotnet-ef --version 10.0.16
+$env:ConnectionStrings__Default = Read-Host "Строка подключения" -MaskInput
+dotnet ef database update
+foreach ($login in 'desk','field','second','lead') {
+  Set-Item "Env:Demo__$login" (Read-Host "Пароль $login" -MaskInput)
+}
+dotnet run --launch-profile http
+```
 
-В пустой базе uc_sql последовательно выполните db/schema.sql, db/seed.sql и db/queries.sql. Для приложения используйте другую пустую базу. [Контрольные выборки](docs/reports/lab-09.md).
+Используйте PowerShell 7. Миграция создаёт справочники. В Development хеши записываются при первом запуске, изменение переменных не заменяет действующие пароли. Откройте http://localhost:5000/swagger и проверьте /health, /info.
 
-## База приложения
+3. Во втором терминале в папке frontend:
+```powershell
+npm ci
+Copy-Item .env.example .env
+npm run build
+npm run dev
+```
 
-Задайте переменную ConnectionStrings__Default в терминале API. Формат строки — Host=127.0.0.1;Port=5433;Database=uc_app;Username=ИМЯ;Password=ПАРОЛЬ. Подставьте локальные значения. В backend выполните `dotnet tool install --global dotnet-ef --version 10.0.16`, если инструмент отсутствует, затем `dotnet ef database update`. Миграция сама создаёт справочники. Скрипты ЛР9 сюда не применять.
+Откройте http://localhost:5173. VITE_USE_MOCK=false, VITE_API_BASE_URL=http://localhost:5000. CORS настроен только для этого адреса интерфейса. После F5 войдите заново.
 
-## Учебные роли
-На первом запуске после миграции задайте четыре разные локальные переменные Demo__desk, Demo__field, Demo__second и Demo__lead со значениями длиной от 12 символов. Соответствующие логины — desk (приём), field (исполнитель № 2), second (№ 3), lead (обзор). В Development при первом запуске формируются хеши. Дальнейшее изменение переменных не меняет существующие хеши. Используйте только на localhost. [Матрица ролей](docs/role-matrix.md).
+4. Войдите как desk. Создайте «Сверка показаний УУ-34», объект УУ-34, описание «Сопоставить номер и показания с ведомостью.». Выберите контролёра центра и нажмите «Назначить». Выйдите, войдите как field и нажмите «Начать». Ожидается «На проверке». Роль second не может изменить чужую запись. lead может только читать.
+5. Отберите только УУ-34 и проверьте счётчик группы. После рестарта API повторно войдите и сопоставьте номер с запросом `SELECT id,number,status FROM tickets ORDER BY id;`.
+
+## Проверки и версии
+- [Матрица ролей](docs/role-matrix.md), [сквозная проверка](docs/acceptance-check.md), [ограничения](docs/known-defects.md).
+- Тесты в frontend — `node test.mjs`. Mock предназначен для коммита ЛР6. Коллекция Postman рассчитана на чистый запуск коммита ЛР8 до подключения ролей и БД.
+- SQL ЛР9 запускается отдельно в пустой базе uc_sql. Последовательно выполнить db/schema.sql, db/seed.sql и db/queries.sql. Эти скрипты не применять к базе EF.
+- [Материалы работ](docs/reports/). История — `git log --oneline`. Первые версии показывают отдельные этапы, для демонстрации используйте последнюю.

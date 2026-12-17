@@ -1,2 +1,12 @@
+<script setup>
+import {user,logout} from '../auth'
+import {tickets} from '../ticketsStore'
+import {useRouter} from 'vue-router'
+const router=useRouter()
+function leave(){logout();tickets.value=[];router.push('/login')}
+</script>
 <template><header><strong>ВолгаСбыт</strong>
-<nav><RouterLink to="/">Задания</RouterLink><RouterLink to="/new">Создать</RouterLink><RouterLink to="/login">Вход</RouterLink></nav></header></template>
+<nav v-if="user"><RouterLink to="/">Задания</RouterLink>
+<RouterLink v-if="user.role==='Dispatcher'" to="/new">Создать</RouterLink>
+<span>{{user.name}}</span><button @click="leave">Выйти</button></nav>
+<span v-else>Проверки узлов учёта</span></header></template>
