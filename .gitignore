@@ -1,0 +1,16 @@
+node_modules/
+dist/
+bin/
+obj/
+.vs/
+.idea/
+.env
+.env.*
+!.env.example
+*.user
+*.log
+*.key
+*.pfx
+appsettings.*.json
+secrets.json
+pgdata/
