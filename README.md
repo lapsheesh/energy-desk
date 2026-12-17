@@ -13,3 +13,7 @@ Vue 3 · ASP.NET Core Web API · PostgreSQL
 При подготовке материалов использован OpenAI Codex.
 
 [ЛР2. Архитектура, модель, API и проверки](docs/architecture.md)
+
+## Клиент
+
+Node.js 26, npm 11. В папке frontend выполните `npm ci`, затем `npm run dev`. Откройте http://localhost:5173. Проверка сборки — `npm run build`.

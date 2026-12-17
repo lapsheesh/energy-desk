@@ -1,0 +1,26 @@
+*{box-sizing:border-box}body{margin:0;color:#192f3b;background:#f1f5f7;font:16px/1.5 'Segoe UI',sans-serif}
+header,nav,.line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{background:#102e41;color:white;padding:22px 6%;justify-content:space-between}
+strong{font-size:23px;letter-spacing:-.6px}strong:before{content:'⚡';margin-right:10px}
+nav a{color:inherit;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.router-link-exact-active{border-color:#f5bc4d}
+main{width:min(1120px,91%);margin:42px auto}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;margin:0 0 24px}
+.line{justify-content:space-between;margin-bottom:20px}.line h1{margin:0}
+form,.paper{background:white;border:1px solid #d5e0e6;border-radius:12px;overflow:auto}
+form{max-width:640px;margin:auto;padding:32px}
+label{display:block;font-weight:600;margin-bottom:20px}
+input,select,textarea,button,.action{font:inherit;border:1px solid #afc1cb;border-radius:6px;padding:10px 14px}
+input,textarea,select{width:100%;margin-top:5px;font-weight:400;background:white}textarea{min-height:100px}
+button,.action{cursor:pointer;background:#046586;color:white;text-decoration:none;border:0;font-weight:600}
+button:disabled{opacity:.55;cursor:wait}button:hover,.action:hover{filter:brightness(.91)}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:16px;border-bottom:1px solid #e3eaed}
+th{background:#e2ebef;font-size:14px}td{max-width:340px;overflow-wrap:anywhere}
+small{display:block;color:#546875}mark{display:inline-block;background:#e4edf9;color:#194d95;padding:4px 10px;border-radius:20px;font-size:14px}
+.InProgress{background:#fff0ca;color:#794505}.Closed{background:#d7f6e8;color:#175e50}.Cancelled{background:#eee;color:#555}
+.error{display:block;color:#aa2929}aside{padding:20px}td button,td select{font-size:14px;padding:6px;margin:4px}
+@media(max-width:700px){th,td{padding:9px}form{padding:18px}nav{gap:12px}main{margin:22px auto}}
+body{background:#f6f5ee;color:#26382d}header{background:#fff;border-bottom:1px solid #d0d5c7;color:#224c3e}
+strong:before{content:'◈';color:#18845f}.router-link-exact-active{border-color:#187c58}
+button,.action{background:#21674d;border-radius:22px}th{background:#e3eadc}
+h1{font-family:Georgia,serif;font-weight:500}h2{font-size:17px;margin:28px 0 10px}
+.paper{border:1px solid #cad7ca;border-left:5px solid #629a7f}tbody td{border-color:#edece3}
