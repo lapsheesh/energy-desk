@@ -1,0 +1,1 @@
+<template><form @submit.prevent><h1>Вход в систему</h1><label>Логин<input autocomplete="username"></label><label>Пароль<input type="password" autocomplete="current-password"></label><button disabled>Войти</button></form></template>
