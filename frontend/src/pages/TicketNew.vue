@@ -18,6 +18,6 @@ async function save(){
  }catch(e){message.value=e.message}
  finally{busy.value=false}
 }
-</script><template><form @submit.prevent="save"><h1>Назначить проверку</h1><label>Заголовок<input v-model="body.title" name="title"><small class="error">{{errors.title}}</small></label>
+</script><template><form @submit.prevent="save"><h1>Назначить проверку</h1><label>Заголовок<input autofocus v-model="body.title" name="title"><small class="error">{{errors.title}}</small></label>
 <label>Узел учёта<select v-model.number="body.siteId" name="siteId"><option value="">Выберите объект</option><option v-for="(site,index) in sites" :key="site" :value="index+1">{{ site }}</option></select><small class="error">{{errors.siteId}}</small></label>
 <label>Описание<textarea v-model="body.description" name="description"></textarea><small class="error">{{errors.description}}</small></label><p class="error">{{message}}</p><button :disabled="busy">{{busy?"Сохранение…":"Создать"}}</button></form></template>

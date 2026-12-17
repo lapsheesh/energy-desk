@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.DataProtection;
+using Microsoft.IdentityModel.Tokens;
+using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
@@ -9,8 +10,15 @@ builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<AppDbContext>(opt=>opt.UseNpgsql(
  builder.Configuration.GetConnectionString("Default") ?? throw new InvalidOperationException("Set ConnectionStrings__Default")));
 builder.Services.AddScoped<TicketStore>();
-builder.Services.AddDataProtection().SetApplicationName("UC");
-builder.Services.AddAuthentication("Bearer").AddBearerToken("Bearer");
+var key = new SymmetricSecurityKey(RandomNumberGenerator.GetBytes(32));
+builder.Services.AddSingleton(key);
+builder.Services.AddAuthentication("Bearer").AddJwtBearer(options => {
+    options.TokenValidationParameters = new TokenValidationParameters {
+        ValidIssuer = Project.Name, ValidAudience = "local-vue",
+        IssuerSigningKey = key, ValidateIssuerSigningKey = true,
+        ValidateLifetime = true, ClockSkew = TimeSpan.Zero
+    };
+});
 builder.Services.AddAuthorization();
 builder.Services.AddCors(o=>o.AddDefaultPolicy(policy=>policy.WithOrigins("http://localhost:5173")
  .WithMethods("GET","POST","PATCH").WithHeaders("Content-Type","Authorization")));

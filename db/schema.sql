@@ -11,6 +11,8 @@ CREATE TABLE tickets(
  created_at timestamptz NOT NULL DEFAULT now(),
  created_by_user_id integer NOT NULL REFERENCES users(id),
  assignee_user_id integer REFERENCES users(id));
+-- Отбор по состоянию. На малом объёме планировщик может читать таблицу целиком.
 CREATE INDEX ix_tickets_status ON tickets(status);
+-- Соединение со справочником и отбор по объекту.
 CREATE INDEX ix_tickets_site ON tickets(site_id);
 COMMIT;

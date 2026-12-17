@@ -18,6 +18,6 @@ async function enter(){
 }
 </script>
 <template><form @submit.prevent="enter"><h1>Вход в систему</h1>
-<label>Логин<input v-model.trim="login" required autocomplete="username"></label>
+<label>Логин<input autofocus v-model.trim="login" required autocomplete="username"></label>
 <label>Пароль<input type="password" v-model="password" required autocomplete="current-password"></label>
 <p class="error">{{error}}</p><button :disabled="busy">Войти</button></form></template>

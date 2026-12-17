@@ -16,4 +16,4 @@ onMounted(load)
 <p v-if="!visible.length">На этом узле заданий нет</p>
 <section v-for="(label,key) in states" :key="key">
 <template v-if="visible.some(x=>x.status===key)"><h2>{{label}} · {{visible.filter(x=>x.status===key).length}}</h2>
-<TicketTable :rows="visible.filter(x=>x.status===key)"/></template></section></template></template>
+<TicketTable :items="visible.filter(x=>x.status===key)"/></template></section></template></template>

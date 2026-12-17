@@ -2,7 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 [Authorize,ApiController,Route("api/tickets")]
-public class TicketsController(TicketStore store):ControllerBase {
+public class TicketsController(TicketStore store, ILogger<TicketsController> logger):ControllerBase {
     private int UserId=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [HttpGet]
     public IActionResult List()=>Ok(store.All());
@@ -12,7 +12,11 @@ public class TicketsController(TicketStore store):ControllerBase {
     public IActionResult Create(CreateTicketDto x){
         if(!Workflow.Valid(x))return Problem(statusCode:400,title:"Проверьте длину полей и объект");
         var t=new Ticket{Title=x.Title.Trim(),Description=x.Description.Trim(),SiteId=x.SiteId,CreatedByUserId=UserId};
-        store.Add(t);
+        try { store.Add(t); }
+        catch (Exception ex) {
+            logger.LogError("CreateTicket failed siteId={SiteId} error={Error}",x.SiteId,ex.GetType().Name);
+            return Problem(statusCode:500,title:"Не удалось сохранить запись");
+        }
         return CreatedAtAction(nameof(Get),new {id=t.Id},t);
     }
     [HttpPatch("{id:int}/assignee"),Authorize(Roles="Dispatcher")]

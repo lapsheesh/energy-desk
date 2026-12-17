@@ -16,10 +16,10 @@ async function update(id,op,value){
  }catch(e){error.value=e.message}
  finally{busy.value=false}
 }
-defineProps({rows:{type:Array,required:true}})
+defineProps({items:{type:Array,required:true}})
 </script>
 <template><div class="paper"><p v-if="error" class="error">{{error}}</p><table><thead><tr><th>Номер</th><th>Задание</th><th>Узел учёта</th><th>Статус</th><th>Исполнитель</th></tr></thead>
-<tbody><tr v-for="t in rows" :key="t.id">
+<tbody><tr v-for="t in items" :key="t.id">
 <td>{{t.number}}<small>ID {{t.id}}</small></td>
 <td>{{t.title}}<small>{{t.description}}</small></td>
 <td>{{sites[t.siteId-1]}} · №{{t.siteId}}</td>
