@@ -4,6 +4,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<InfoService>();
 builder.Services.AddProblemDetails();
+builder.Services.AddSingleton<TicketStore>();
 var app = builder.Build();
 app.UseExceptionHandler();
 if (app.Environment.IsDevelopment()) {
