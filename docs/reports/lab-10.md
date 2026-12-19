@@ -20,6 +20,10 @@
 
 [AppDbContext.cs](../../backend/Data/AppDbContext.cs) · [Migrations](../../backend/Migrations) · [Ticket.cs](../../backend/Models/Ticket.cs) · [Program.cs](../../backend/Program.cs)
 
+## Повторная проверка от 19.12.2026
+
+[Шаблон конфигурации](../../backend/appsettings.Development.json.example) содержит заполнители. Пароль задаётся через User Secrets. Миграция AddRoleAndStatusCatalogs проверена на новой базе и при обновлении с InitialCreate. На временной базе выполнен откат с повторным применением. После него данные пользователей, заявок и объектов совпали с исходными. Повторный GET после запуска вернул UC-000001 со статусом InProgress и контролёром 2.
+
 ## Контрольные вопросы
 
 ### 1. Чем DbContext отличается от таблицы в БД?

@@ -1,4 +1,14 @@
 BEGIN;
+INSERT INTO roles(code, name) VALUES
+    ('Dispatcher', 'Оператор учёта'),
+    ('Engineer', 'Контролёр'),
+    ('Manager', 'Руководитель');
+INSERT INTO statuses(code, name) VALUES
+    ('New', 'Ожидает проверки'),
+    ('InProgress', 'На проверке'),
+    ('Closed', 'Проверена'),
+    ('Cancelled', 'Отменена');
+
 INSERT INTO sites(name) VALUES ('УУ-17');
 INSERT INTO sites(name) VALUES ('УУ-34');
 INSERT INTO sites(name) VALUES ('УУ-58');
